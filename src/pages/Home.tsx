@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import Hero from "../components/Hero";
 
 function Home() {
   const location = useLocation();
 
-  const homeRef = useRef(null);
+  const homeRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const section = location.state?.scrollTo;
@@ -14,8 +15,8 @@ function Home() {
   }, [location.state]);
 
   return (
-    <section className="pt-[100px] text-right">
-      <div ref={homeRef}>Home</div>
+    <section className="pt-[60px]">
+      <Hero ref={homeRef}/>
     </section>
   );
 }

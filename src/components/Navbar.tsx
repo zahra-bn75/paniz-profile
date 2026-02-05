@@ -51,13 +51,13 @@ function Navbar() {
   };
 
   return (
-    <nav className="w-full fixed flex row justify-between items-center py-4 px-12 border-b border-b-[#ffffff14]">
+    <nav className="w-full fixed flex row justify-between items-center z-50 py-4 px-12 border-b border-b-[#ffffff14]">
       <h2>
         <span className="text-lg">Paniz.</span>
         <span className="text-sm">dev</span>
       </h2>
       {(isClosing || isMenuOpen) && (
-        <ul className="min-h-screen w-1/2 absolute top-full left-0 z-50 pt-2 bg-[#242323] backdrop-blur-sm flex flex-col justify-start items-start border-t border-t-[#ffffff14">
+        <ul className="min-h-screen w-1/2 absolute top-full left-0 z-50 pt-2 bg-[#242323] backdrop-blur-sm flex flex-col justify-start items-start">
           {navItem.map((element) => (
             <li
               className="w-full px-4 py-2 border-b border-b-[#ffffff14]"
