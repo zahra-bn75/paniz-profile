@@ -1,5 +1,4 @@
 import { forwardRef } from "react";
-import { SiCss3, SiGit, SiHtml5, SiJavascript, SiReact } from "react-icons/si";
 
 const About = forwardRef<HTMLElement, {}>((props, ref) => {
   return (
