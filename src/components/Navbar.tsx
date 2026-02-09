@@ -51,7 +51,7 @@ function Navbar() {
   };
 
   return (
-    <nav className="w-full fixed flex row justify-between items-center z-50 py-4 px-12 border-b border-b-[#ffffff14]">
+    <nav className="w-full bg-[#2B2A2A] fixed flex row justify-between items-center z-50 py-4 px-12 border-b border-b-[#ffffff14]">
       <h2>
         <span className="text-lg">Paniz.</span>
         <span className="text-sm">dev</span>
