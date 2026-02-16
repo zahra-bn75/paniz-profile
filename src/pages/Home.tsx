@@ -4,6 +4,7 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import ProjectsSection from "../components/ProjectsSection";
+import Contact from "../components/Contact";
 
 function Home() {
   const location = useLocation();
@@ -12,6 +13,7 @@ function Home() {
   const aboutRef = useRef<HTMLElement>(null);
   const skillsRef = useRef<HTMLElement>(null);
   const projectsRef = useRef<HTMLElement>(null);
+  const contactRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const section = location.state?.scrollTo;
@@ -28,6 +30,9 @@ function Home() {
       case 'Projects':
         projectsRef.current?.scrollIntoView({behavior:'smooth', block:'start'})
         break;
+      case 'Contact':
+        contactRef.current?.scrollIntoView({behavior:'smooth',block:'start'})
+        break;
     }
   }, [location.state]);
 
@@ -39,6 +44,7 @@ function Home() {
         <Skills ref={skillsRef}/>
       </section>
       <ProjectsSection ref={projectsRef}/>
+      <Contact ref={contactRef}/>
     </main>
   );
 }
