@@ -13,3 +13,66 @@ body{
 @tailwind components;
 @tailwind utilities;
 
+@keyframes gradientMove {
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 50% 100%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes slideIn{
+    0%{
+        transform: translateX(-100%);
+    }
+    50%{
+        transform: translateX(-50%);
+    }
+    100%{
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    0%{
+        transform: translateX(0);
+    }
+    50%{
+        transform: translateX(-50%);
+    }
+    100%{
+        transform: translateX(-100%);
+    }
+}
+
+@layer components{
+    .gradient-underline{
+        @apply relative after:absolute after:content-[''] after:bottom-0 after:left-0 md:after:top-5 md:after:left-0
+        after:w-full after:h-[4px] after:bg-[length:200%_200%] after:bg-gradient-to-r after:from-[#3d2e3d] after:via-[#523552] after:to-[#634568] font-[550] hover:text-[#a67fad] after:rounded-md cursor-pointer after:opacity-0 transition-opacity after:duration-300 hover:after:opacity-100
+    }
+    .gradient-underline:hover::after{
+        opacity: 1;
+        animation: gradientMove .8s linear infinite;
+    }
+    .gradient-highlight{
+        @apply before:absolute before:-z-10 before:content-[''] before:left-0 before:top-0 md:before:left-0 md:before:top-[-4px] before:w-full before:h-[36px] md:before:h-[30px] before:bg-[length:200%_200%] before:bg-gradient-to-r before:from-[#3d2e3d] before:via-[#523552] before:to-[#634568] md:before:rounded-md before:opacity-0 before:transition-opacity
+        before:duration-300
+    }
+    .gradient-highlight.active:before{
+        opacity: 1;
+        animation: gradientMove .8s linear infinite;
+    }
+    .gradient-highlightt.active:after{
+        opacity: 0;
+    }
+    .menu-open{
+        animation: slideIn .3s ease;
+    }
+    .menu-close{
+        animation: slideOut .3s ease;
+    }
+}
