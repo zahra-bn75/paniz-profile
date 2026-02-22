@@ -18,7 +18,7 @@ const Skills = forwardRef<HTMLElement, {}>((props, ref) => {
     { name: "Git", color: "text-red-500", icon: SiGit },
   ];
   return (
-    <section ref={ref} className="py-[15px] flex flex-col gap-4">
+    <section data-section='Skills' ref={ref} className="py-[15px] flex flex-col gap-4">
       <h2 className="text-2xl font-[550]">My Skills</h2>
       <ul className="flex flex-row gap-4">
         {skillItems.map((item) => (

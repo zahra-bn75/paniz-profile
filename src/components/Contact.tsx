@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 const Contact = forwardRef<HTMLElement, {}>((props, ref) => {
   return (
-    <section className="flex flex-col gap-2 px-[100px] py-[25px] border-t border-[#ffffff14]" ref={ref}>
+    <section data-section='Contact' className="flex flex-col gap-2 px-[100px] py-[25px] border-t border-[#ffffff14]" ref={ref}>
       <h2  className="text-2xl font-[550]">Get In Touch</h2>
       <form className="w-full flex flex-col gap-2">
         <input className="w-3/4 bg-[rgba(51,48,48,0.53)] border-2 border-[#ffffff14] px-4 py-1 rounded-md" type="email" placeholder="Email" />

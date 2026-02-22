@@ -10,6 +10,7 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
   }
   return (
     <section
+      data-section='Projects'
       className="flex flex-col gap-2 px-[100px] py-[25px] border-t border-[#ffffff14]"
       ref={ref}
     >

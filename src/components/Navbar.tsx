@@ -1,13 +1,14 @@
 import { useEffect, useState} from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useActiveSection } from "../Context/NavigationContext";
 
 function Navbar() {
   const navItem = ["Home", "About", "Skills", "Projects", "Contact"];
   const navigate = useNavigate();
   let [isMenuOpen, setIsMenuOpen] = useState(false);
   let [isClosing, setIsClosing] = useState(false);
-  const [activeItem, setActiveItem] = useState<string>()
+  const {activeItem, setActiveItem} = useActiveSection()
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width:768px)");

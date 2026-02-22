@@ -2,7 +2,7 @@ import { forwardRef } from "react"
 
 const Hero = forwardRef<HTMLElement, {}>((props,ref) =>{
   return (
-    <section ref={ref} className="flex flex-col gap-2 bg-[radial-gradient(circle_at_top_right,_rgba(255,0,136,0.25),_rgba(121,159,255,0.25),_rgba(98,83,119,0.25),_transparent_60%)] pl-[95px] py-[55px] backdrop-blur-lg border-b border-[#ffffff14]">
+    <section data-section='Home' ref={ref} className="flex flex-col gap-2 bg-[radial-gradient(circle_at_top_right,_rgba(255,0,136,0.25),_rgba(121,159,255,0.25),_rgba(98,83,119,0.25),_transparent_60%)] pl-[95px] py-[55px] backdrop-blur-lg border-b border-[#ffffff14]">
         <h1 className="text-5xl font-[650]">
             <span className="text-[#ABE7B2]">Hi, </span><span>I'm </span><span className="bg-gradient-to-r from-[#FDB5CE] via-[#F875AA] to-[#FF2DD1] bg-clip-text text-transparent">Paniz</span>
         </h1>

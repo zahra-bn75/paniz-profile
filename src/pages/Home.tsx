@@ -5,9 +5,12 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import ProjectsSection from "../components/ProjectsSection";
 import Contact from "../components/Contact";
+import { useActiveSection } from "../Context/NavigationContext";
 
 function Home() {
+  const { setActiveItem } = useActiveSection();
   const location = useLocation();
+  let isScrolled = useRef(false);
 
   const homeRef = useRef<HTMLElement>(null);
   const aboutRef = useRef<HTMLElement>(null);
@@ -15,36 +18,74 @@ function Home() {
   const projectsRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
 
+  const sections = [
+    { name: "Home", ref: homeRef },
+    { name: "About", ref: aboutRef },
+    { name: "Skills", ref: skillsRef },
+    { name: "Projects", ref: projectsRef },
+    { name: "Contact", ref: contactRef },
+  ];
+
+  const section = location.state?.scrollTo;
+
   useEffect(() => {
-    const section = location.state?.scrollTo;
-    switch (section) {
-      case 'Home':
-        homeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-        break;
-      case 'About':
-        aboutRef.current?.scrollIntoView({behavior:'smooth', block:"start"})
-        break;
-      case 'Skills':
-        skillsRef.current?.scrollIntoView({behavior:'smooth', block:'start'})
-        break;
-      case 'Projects':
-        projectsRef.current?.scrollIntoView({behavior:'smooth', block:'start'})
-        break;
-      case 'Contact':
-        contactRef.current?.scrollIntoView({behavior:'smooth',block:'start'})
-        break;
-    }
-  }, [location.state]);
+    if (!section) return;
+
+    isScrolled.current = true;
+
+    const target = sections.find((s) => s.name === section);
+
+    target?.ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    const timeOut = setTimeout(() => {
+      console.log(isScrolled.current);
+      isScrolled.current = false;
+    }, 700);
+    return () => clearTimeout(timeOut);
+  }, [section]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isScrolled.current) return;
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) -
+              Math.abs(b.boundingClientRect.top),
+          )[0];
+
+        if (visibleSection) {
+          const sectionData =
+            visibleSection.target.getAttribute("data-section");
+
+          if (sectionData) {
+            setActiveItem(sectionData);
+          }
+        }
+      },
+      { rootMargin: "-60px 0px -80% 0px", threshold: 0 },
+    );
+
+    sections.forEach((section) => {
+      if (section.ref.current) {
+        observer.observe(section.ref.current);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [setActiveItem]);
 
   return (
     <main className="pt-[60px]">
-      <Hero ref={homeRef}/>
+      <Hero ref={homeRef} />
       <section className="px-[100px]">
-        <About ref={aboutRef}/>
-        <Skills ref={skillsRef}/>
+        <About ref={aboutRef} />
+        <Skills ref={skillsRef} />
       </section>
-      <ProjectsSection ref={projectsRef}/>
-      <Contact ref={contactRef}/>
+      <ProjectsSection ref={projectsRef} />
+      <Contact ref={contactRef} />
     </main>
   );
 }
