@@ -31,7 +31,6 @@ function Navbar() {
   }, []);
 
   const goToSection = (Section: string) => {
-    setActiveItem(Section)
     navigate("/", { state: { scrollTo: Section } });
   };
 

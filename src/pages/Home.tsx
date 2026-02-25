@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Skills from "../components/Skills";
@@ -8,9 +8,10 @@ import Contact from "../components/Contact";
 import { useActiveSection } from "../Context/NavigationContext";
 
 function Home() {
-  const { setActiveItem } = useActiveSection();
+  const {activeItem, setActiveItem } = useActiveSection();
   const location = useLocation();
   let isScrolled = useRef(false);
+  const navigate = useNavigate();
 
   const homeRef = useRef<HTMLElement>(null);
   const aboutRef = useRef<HTMLElement>(null);
@@ -28,6 +29,14 @@ function Home() {
 
   const section = location.state?.scrollTo;
 
+  useEffect(()=>{
+    if("scrollRestoration" in window.history){
+      window.history.scrollRestoration = 'manual'
+    }
+
+    window.scrollTo(0,0)
+  },[])
+  
   useEffect(() => {
     if (!section) return;
 
@@ -36,11 +45,15 @@ function Home() {
     const target = sections.find((s) => s.name === section);
 
     target?.ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if(target){
+      setActiveItem(target?.name)
+    }
 
     const timeOut = setTimeout(() => {
-      console.log(isScrolled.current);
       isScrolled.current = false;
+      navigate(location.pathname,{replace:true})
     }, 700);
+    
     return () => clearTimeout(timeOut);
   }, [section]);
 
