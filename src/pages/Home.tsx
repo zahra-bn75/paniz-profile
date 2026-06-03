@@ -92,7 +92,7 @@ function Home() {
 
   return (
     <main className="pt-[60px]">
-      <Hero ref={homeRef} />
+      <Hero ref={homeRef} contactSectionRef={contactRef}/>
       <section className="px-[100px]">
         <About ref={aboutRef} />
         <Skills ref={skillsRef} />
