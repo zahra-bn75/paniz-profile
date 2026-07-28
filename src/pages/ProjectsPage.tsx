@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FiExternalLink } from "react-icons/fi";
 
 function ProjectsPage() {
@@ -71,6 +71,8 @@ function ProjectsPage() {
     },
   ];
 
+  const itemsRef = useRef<(HTMLElement|null)[]>([])
+
   const [selectedFilter, setSelectedFilter] = useState("All");
   const filters = ["All", "React", "JavaScript", "Next.js"];
   const filteredProjects =
@@ -102,17 +104,38 @@ function ProjectsPage() {
         return "bg-gray-700 text-gray-200 border-gray-600";
     }
   };
+  const setRef=(element:HTMLElement | null)=>{
+    if(!itemsRef.current.includes(element) && element){
+      itemsRef.current.push(element)
+    }
+  }
+
+  useEffect(()=>{
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('active')
+        }
+      });
+    })
+
+    itemsRef.current.forEach((item,index) => {
+      setTimeout(() => {
+        if(item) observer.observe(item)
+      }, index*400);
+    });
+  },[])
 
   return (
     <section className="w-full flex flex-col justify-center items-center">
       <div className="w-full flex flex-col gap-4 justify-center items-center px-[5px] md:px-[95px] pt-[85px] md:pt-[105px] pb-[25px] border-b border-[#ffffff14]">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-[650]">
+        <h1 ref={setRef} className="text-3xl md:text-4xl lg:text-5xl font-[650] section-reveal">
           <span className="text-[#ABE7B2]">My</span> Projects
         </h1>
-        <p className="text-center text-gray-100 text-sm md:text-base leading-relaxed ">
+        <p ref={setRef} className="text-center text-gray-100 text-sm md:text-base leading-relaxed section-reveal">
           A collection of projects showcasing my frontend development skills
         </p>
-        <div className="flex md:hidden flex-col gap-2 justify-cneter text-sm items-center mt-4">
+        <div ref={setRef} className="flex md:hidden flex-col gap-2 justify-cneter text-sm items-center mt-4 section-reveal">
           <button
             onClick={() => setSelectedFilter("All")}
             className={`w-full bg-[rgba(54,54,70,0.51)] px-8 py-1 border-2 border-[#ffffff14] rounded-md
@@ -135,7 +158,7 @@ function ProjectsPage() {
             ))}
           </div>
         </div>
-        <div className="hidden md:flex flex-row justify-cneter text-md items-center mt-2">
+        <div ref={setRef} className="hidden md:flex flex-row justify-cneter text-md items-center mt-2 section-reveal">
           {filters.map((filter, index) => (
             <button
               key={filter}
@@ -154,10 +177,11 @@ function ProjectsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-[40px] px-[15px] md:px-[100px]">
         {filteredProjects.map((project) => (
           <div
+            ref={setRef}
             key={project.id}
             className="flex-1 max-w-sm min-w-0 shrink-0 relative flex flex-col justify-between items-start bg-slate-900/60 
                               backdrop-blur-md px-4 py-4 border-2 border-violet-500/20 border-t-0 rounded-xl shadow-[0_0_10px_rgba(139,92,246,.15)]
-                              transition-transform duration-500 hover:scale-105"
+                              transition-transform duration-500 hover:scale-105 section-reveal"
           >
             <div
               className="w-[95%] h-[2px] absolute overflow-hidden top-0 left-1 bg-gradient-to-r from-fuchsia-500 via-[#8b5cf6] to-transparent rounded-2xl z-50
