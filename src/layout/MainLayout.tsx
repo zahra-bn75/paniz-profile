@@ -4,9 +4,11 @@ import Footer from '../components/Footer'
 
 function MainLayout() {
   return (
-    <div className='min-h-screen bg-[#2B2A2A] text-white'>
+    <div className='min-h-dvh flex flex-col bg-[#2B2A2A] text-white'>
         <Navbar/>
-        <Outlet/>
+        <main className="flex-1">
+          <Outlet/>
+        </main>
         <Footer/>
     </div>
   )
