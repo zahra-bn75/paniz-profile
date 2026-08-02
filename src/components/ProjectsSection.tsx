@@ -2,64 +2,10 @@ import useEmblaCarousel from "embla-carousel-react";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { FiExternalLink } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
+import { useProjects } from "../Context/ProjectsContext";
 
 const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
-  const projects = [
-    {
-      id: 1,
-      title: "Project one",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-    {
-      id: 2,
-      title: "Project two",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-    {
-      id: 3,
-      title: "Project Three",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-    {
-      id: 4,
-      title: "Project four",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-    {
-      id: 5,
-      title: "Project five",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-    {
-      id: 6,
-      title: "Project six",
-      description:
-        "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum, cum.",
-      image: "./images/1000073317.png",
-      demo: "https://example.com",
-      github: "https://example.com",
-    },
-  ];
+  const {projects} = useProjects()
   const groups = [];
   const [projectsPerSlide, setProjectsPerSlide] = useState(3);
   const navigate = useNavigate();
