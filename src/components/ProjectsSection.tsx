@@ -4,12 +4,13 @@ import { FiExternalLink } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useProjects } from "../Context/ProjectsContext";
 import useScrollReveal from "../hooks/useScrollReveal";
+import useProjectsPerSlide from "../hooks/useProjectsPerSlide";
 
 const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
   const { projects } = useProjects();
   const { show, setRef, showProjects} = useScrollReveal();
+  const projectsPerSlide = useProjectsPerSlide()
   const groups = [];
-  const [projectsPerSlide, setProjectsPerSlide] = useState(3);
   const navigate = useNavigate();
   const [emblaRef, emblaApi] = useEmblaCarousel();
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -23,27 +24,7 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
   };
 
   useEffect(() => {
-    const handleResize = () => {
-      setSelectedIndex(0);
-      if (window.innerWidth >= 1024) {
-        setProjectsPerSlide(3);
-      } else if (window.innerWidth >= 768) {
-        setProjectsPerSlide(2);
-      } else {
-        setProjectsPerSlide(1);
-      }
-    };
-
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  useEffect(() => {
     if (!emblaApi) return;
-    emblaApi.reInit();
 
     const onSelect = () => {
       setSelectedIndex(emblaApi.selectedScrollSnap());
@@ -52,8 +33,15 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
     emblaApi.on("select", onSelect);
     onSelect();
 
-    return () => emblaApi.off("select", onSelect);
-  }, [emblaApi, groups.length]);
+    return () => {emblaApi.off("select", onSelect)};
+  }, [emblaApi]);
+
+  useEffect(()=>{
+    if(!emblaApi) return;
+
+    emblaApi.reInit();
+    emblaApi.scrollTo(0)
+  },[projectsPerSlide, emblaApi]);
 
   return (
     <section
