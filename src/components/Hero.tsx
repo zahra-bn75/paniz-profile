@@ -1,28 +1,16 @@
-import { forwardRef, useEffect, useRef } from "react"
+import { forwardRef} from "react"
 import { useActiveSection } from "../Context/NavigationContext"
+import useScrollReveal from "../hooks/useScrollReveal"
 
 const Hero = forwardRef<HTMLElement, {contactSectionRef: React.RefObject<HTMLElement | null>}>(({contactSectionRef},ref) =>{
   const{setActiveItem} = useActiveSection()
-  const itemsRef = useRef<(HTMLElement | null)[]>([])
-
-  const setRef= (element:HTMLElement | null) =>{
-    if(element && !itemsRef.current.includes(element)){
-      itemsRef.current.push(element)
-    }
-  }
+  const {setRef} = useScrollReveal()
 
   const goToContact = ()=>{
     contactSectionRef.current?.scrollIntoView({behavior:'smooth', block:'start'})
     setActiveItem('Contact')
   }
   
-  useEffect(()=>{
-    itemsRef.current.forEach((item,index) => {
-      setTimeout(() => {
-        item?.classList.add('active')
-      }, index*400);
-    });
-  },[])  
   return (
     <section data-section='Home' ref={ref} className="flex flex-col gap-2 bg-[radial-gradient(circle_at_top_right,_rgba(255,0,136,0.25),_rgba(121,159,255,0.25),_rgba(98,83,119,0.25),_transparent_60%)] md:pl-[95px] pl-[15px] md:py-[45px] pt-[45px] pb-[25px] backdrop-blur-lg border-b border-[#ffffff14]">
         <h1 ref={setRef} className="text-3xl md:text-4xl lg:text-5xl font-[650] section-reveal">

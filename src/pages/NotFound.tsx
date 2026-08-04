@@ -1,38 +1,15 @@
-import { useEffect, useRef} from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 function NotFound(){
-    const itemsRef = useRef<(HTMLElement | null)[]>([])
+    const{setRef} = useScrollReveal()
     const navigate = useNavigate()
-
-    const setRef = (element:HTMLElement | null)=>{
-      if(element && !itemsRef.current.includes(element)){
-        itemsRef.current.push(element)
-      }
-    }
 
     const handleButtonClick = ()=>{
         navigate('/')
     }
 
-    useEffect(()=>{
-      const observer = new IntersectionObserver((entries)=>{
-        entries.forEach(entry => {
-            if(entry.isIntersecting){
-                entry.target.classList.add('active')
-            }
-        });
-      })
-
-      itemsRef.current.forEach((item,index) => {
-        setTimeout(() => {
-            if(item) {observer.observe(item)}
-        }, index*400);
-      });
-
-      return observer.disconnect()
-    },[])
     return(
         <section className="flex flex-col text-center gap-3 md:gap-4 px-[15px] md:px-[95px] pt-[135px]">
             <h1 ref={setRef} className="text-5xl md:text-6xl lg:text-8xl text-[#8b5cf6] font-black tracking-wider drop-shadow-[0_0_5px_rgba(139,92,246,0.25)] 

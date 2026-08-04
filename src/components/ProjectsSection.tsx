@@ -1,16 +1,16 @@
 import useEmblaCarousel from "embla-carousel-react";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 import { FiExternalLink } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useProjects } from "../Context/ProjectsContext";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
-  const {projects} = useProjects()
+  const { projects } = useProjects();
+  const { show, setRef, showProjects} = useScrollReveal();
   const groups = [];
   const [projectsPerSlide, setProjectsPerSlide] = useState(3);
   const navigate = useNavigate();
-  const [show, setShow] = useState(false);
-  const itemsRef = useRef<(HTMLElement | null)[]>([]);
   const [emblaRef, emblaApi] = useEmblaCarousel();
   const [selectedIndex, setSelectedIndex] = useState(0);
 
@@ -18,48 +18,9 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
     groups.push(projects.slice(i, i + projectsPerSlide));
   }
 
-  const setRef = (element: HTMLElement | null) => {
-    if (element && !itemsRef.current.includes(element)) {
-      itemsRef.current.push(element);
-    }
-  };
-
   const handleButtonClick = () => {
     navigate("/projects");
   };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (
-          entry.isIntersecting &&
-          entry.target.classList.contains("section-title-line")
-        ) {
-          setShow(true);
-        }
-
-        if (
-          entry.isIntersecting &&
-          entry.target.classList.contains("slide-box")
-        ) {
-          entry.target.classList.add("slide-reveal");
-        } 
-
-        if(entry.isIntersecting &&
-          entry.target.classList.contains("section-reveal")) {
-          entry.target.classList.add("active");
-        }
-      });
-    });
-
-    itemsRef.current.forEach((item, index) => {
-      setTimeout(() => {
-        if (item) observer.observe(item);
-      }, index * 400);
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -125,23 +86,25 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
         Each one helped me grow and sharpen my skills
       </p>
       <section className="my-4">
-        <div ref={emblaRef} className="overflow-hidden">
+        <div
+          ref={(el) => {
+            setRef(el);
+            emblaRef(el);
+          }}
+          className="overflow-hidden projects-section"
+        >
           <div className="flex">
             {groups.map((group, index) => (
-              <div
-                ref={setRef}
-                key={index}
-                className={`slide-box basis-full shrink-0 grow-0 opacity-0`}
-              >
+              <div key={index} className={`basis-full shrink-0 grow-0`}>
                 <div className="flex justify-center gap-4 p-5">
                   {group.map((project, index) => (
                     <div
                       key={project.id}
                       ref={setRef}
-                      style={{ animationDelay: `${(index + 1) * 800}ms` }}
-                      className="flex-1 max-w-sm min-w-0 shrink-0 relative flex flex-col justify-between items-start bg-slate-900/60 
+                      style={{ animationDelay: `${(index + 1) * 200}ms` }}
+                      className={`flex-1 max-w-sm min-w-0 shrink-0 relative flex flex-col justify-between items-start bg-slate-900/60 
                       backdrop-blur-md px-4 py-4 border-2 border-violet-500/20 border-t-0 rounded-xl shadow-[0_0_10px_rgba(139,92,246,.15)]
-                      transition-transform duration-500 hover:scale-105"
+                      transition-transform duration-500 hover:scale-105 project-card ${showProjects ? "project-card-active" : ""}`}
                     >
                       <div
                         className="w-[95%] h-[2px] absolute overflow-hidden top-0 left-1 bg-gradient-to-r from-fuchsia-500 via-[#8b5cf6] to-transparent rounded-2xl z-50

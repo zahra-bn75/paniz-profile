@@ -1,11 +1,11 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef} from "react";
 import { FaRegEnvelope } from "react-icons/fa";
 import { FaRegMessage } from "react-icons/fa6";
 import useContactForm from "../hooks/useContactForm";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const Contact = forwardRef<HTMLElement, {}>((props, ref) => {
-  const [show, setShow] = useState(false);
-  const itemsRef = useRef<(HTMLElement | null)[]>([]);
+  const {show, setRef} = useScrollReveal()
 
   const {
     formData,
@@ -14,40 +14,6 @@ const Contact = forwardRef<HTMLElement, {}>((props, ref) => {
     handleChange,
     handleSubmit,
   } = useContactForm();
-
-  const setRef = (element: HTMLElement | null) => {
-    if (element && !itemsRef.current.includes(element)) {
-      itemsRef.current.push(element);
-    }
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (
-          entry.isIntersecting &&
-          entry.target.classList.contains("section-title-line")
-        ) {
-          setShow(true);
-        }
-
-        if (
-          entry.isIntersecting &&
-          entry.target.classList.contains("section-reveal")
-        ) {
-          entry.target.classList.add("active");
-        }
-      });
-    });
-
-    itemsRef.current.forEach((item, index) => {
-      setTimeout(() => {
-        if (item) observer.observe(item);
-      }, index * 400);
-    });
-
-    return observer.disconnect()
-  }, []);
 
   return (
     <section

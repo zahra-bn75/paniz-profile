@@ -1,35 +1,10 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef} from "react";
 import { FaGraduationCap, FaLaptopCode, FaReact } from "react-icons/fa6";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const About = forwardRef<HTMLElement, {}>((props, ref) => {
-  const itemsRef = useRef<(HTMLElement | null)[]>([]);
-  let [show, setShow] = useState(false);
+  const {show, setRef} = useScrollReveal()
 
-  const setRef = (element: HTMLElement | null) => {
-    if (element && !itemsRef.current.includes(element)) {
-      itemsRef.current.push(element);
-    }
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (
-          entry.isIntersecting &&
-          entry.target.classList.contains("section-title-line")
-        ) {
-          setShow(true);
-        }
-        if (entry.isIntersecting) entry.target.classList.add("active")
-      });
-    });
-
-    itemsRef.current.forEach((item) => {
-      if (item) observer.observe(item);
-    });
-
-    return ()=> observer.disconnect();
-  }, []);
 
   return (
     <section

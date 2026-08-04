@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef} from "react";
 import {
   SiCss3,
   SiGit,
@@ -7,6 +7,7 @@ import {
   SiNextdotjs,
   SiReact,
 } from "react-icons/si";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const Skills = forwardRef<HTMLElement, {}>((props, ref) => {
   const skillItems = [
@@ -17,37 +18,7 @@ const Skills = forwardRef<HTMLElement, {}>((props, ref) => {
     { name: "Next.js", color: "text-gray-100", icon: SiNextdotjs },
     { name: "Git", color: "text-red-500", icon: SiGit },
   ];
-  const itemsRef = useRef<(HTMLElement | null)[]>([])
-  const[show, setShow] = useState(false)
-
-  const setRef = (element:HTMLElement | null)=>{
-    if(element && !itemsRef.current.includes(element)){
-      itemsRef.current.push(element)
-    }
-  }
-
-  useEffect(()=>{
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(entry => {
-        if(entry.isIntersecting && entry.target.classList.contains('section-title-line')){
-          setShow(true)
-        }
-
-        if(entry.isIntersecting){
-          entry.target.classList.add('active')
-        }
-      });
-    })
-
-    itemsRef.current.forEach((item,index) => {
-      setTimeout(() => {
-        if (item) observer.observe(item)
-      }, index*400);
-    });
-
-
-    return ()=> observer.disconnect()
-  },[])
+  const{show, setRef} = useScrollReveal()
 
   return (
     <section data-section='Skills' ref={ref} className="py-[15px] flex flex-col gap-4">

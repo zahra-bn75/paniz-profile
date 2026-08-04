@@ -92,8 +92,10 @@ body {
     animation: fadeUp 0.8s ease;
     opacity: 1;
   }
-  .slide-reveal{
-    animation: fadeUp 1s ease both;
-    opacity:1;
+  .project-card{
+    opacity: 0;
+  }
+  .project-card-active{
+    animation: fadeUp .8s ease forwards;
   }
 }

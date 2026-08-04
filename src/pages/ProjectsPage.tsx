@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { FiExternalLink } from "react-icons/fi";
 import { useProjects } from "../Context/ProjectsContext";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 function ProjectsPage() {
   const {projects} = useProjects()
-
-  const itemsRef = useRef<(HTMLElement|null)[]>([])
+  const{setRef} = useScrollReveal()
 
   const [selectedFilter, setSelectedFilter] = useState("All");
   const filters = ["All", "React", "JavaScript", "Next.js"];
@@ -38,27 +38,7 @@ function ProjectsPage() {
         return "bg-gray-700 text-gray-200 border-gray-600";
     }
   };
-  const setRef=(element:HTMLElement | null)=>{
-    if(!itemsRef.current.includes(element) && element){
-      itemsRef.current.push(element)
-    }
-  }
 
-  useEffect(()=>{
-    const observer = new IntersectionObserver((entries)=>{
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('active')
-        }
-      });
-    })
-
-    itemsRef.current.forEach((item,index) => {
-      setTimeout(() => {
-        if(item) observer.observe(item)
-      }, index*400);
-    });
-  },[])
 
   return (
     <section className="w-full flex flex-col justify-center items-center">
