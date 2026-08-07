@@ -1,50 +1,17 @@
-import { useEffect, useState} from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useActiveSection } from "../Context/NavigationContext";
+import useMobileMenu from "../hooks/useMobileMenu";
 
 function Navbar() {
   const navItem = ["Home", "About", "Skills", "Projects", "Contact"];
   const navigate = useNavigate();
-  let [isMenuOpen, setIsMenuOpen] = useState(false);
-  let [isClosing, setIsClosing] = useState(false);
-  const {activeItem, setActiveItem} = useActiveSection()
+  const {isMenuOpen, isClosing, toggleMenu} = useMobileMenu()
+  const {activeItem} = useActiveSection()
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width:768px)");
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    if (mediaQuery.matches) {
-      setIsMenuOpen(false);
-    }
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
 
   const goToSection = (Section: string) => {
     navigate("/", { state: { scrollTo: Section } });
-  };
-
-  const toggleMenu = () => {
-    if (isMenuOpen) {
-      setIsClosing(true);
-
-      setTimeout(() => {
-        setIsClosing(false);
-        setIsMenuOpen(false);
-      }, 300);
-    } else {
-      setIsMenuOpen(true);
-    }
   };
 
   const handleItemClick = (section: string) => {
