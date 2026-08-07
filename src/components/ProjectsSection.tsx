@@ -1,12 +1,12 @@
 import useEmblaCarousel from "embla-carousel-react";
 import { forwardRef, useEffect, useState } from "react";
-import { FiExternalLink } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useProjects } from "../Context/ProjectsContext";
 import useScrollReveal from "../hooks/useScrollReveal";
 import useProjectsPerSlide from "../hooks/useProjectsPerSlide";
+import ProjectCard from "./ProjectCard";
 
-const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
+const ProjectsSection = forwardRef<HTMLElement, {}>((_, ref) => {
   const { projects } = useProjects();
   const { show, setRef, showProjects} = useScrollReveal();
   const projectsPerSlide = useProjectsPerSlide()
@@ -86,54 +86,7 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((props, ref) => {
               <div key={index} className={`basis-full shrink-0 grow-0`}>
                 <div className="flex justify-center gap-4 p-5">
                   {group.map((project, index) => (
-                    <div
-                      key={project.id}
-                      ref={setRef}
-                      style={{ animationDelay: `${(index + 1) * 200}ms` }}
-                      className={`flex-1 max-w-sm min-w-0 shrink-0 relative flex flex-col justify-between items-start bg-slate-900/60 
-                      backdrop-blur-md px-4 py-4 border-2 border-violet-500/20 border-t-0 rounded-xl shadow-[0_0_10px_rgba(139,92,246,.15)]
-                      transition-transform duration-500 hover:scale-105 project-card ${showProjects ? "project-card-active" : ""}`}
-                    >
-                      <div
-                        className="w-[95%] h-[2px] absolute overflow-hidden top-0 left-1 bg-gradient-to-r from-fuchsia-500 via-[#8b5cf6] to-transparent rounded-2xl z-50
-                  shadow-[0_0_10px_rgba(220,100,255,.3)]"
-                      ></div>
-                      <article className="h-full flex flex-col">
-                        <img
-                          className="border-2 border-[#8b5cf6] border-b-0 shadow-[0_0_20px_rgba(139,92,246,.15)] rounded-xl"
-                          alt=""
-                          src={project.image}
-                        />
-                        <div className="flex flex-col gap-2 pt-2">
-                          <h5 className="text-lg md:text-xl font-[550]">
-                            {project.title}
-                          </h5>
-                          <p className="text-gray-100 text-sm font-[250] md:text-base leading-relaxed">
-                            {project.description}
-                          </p>
-                          <div className="flex items-center gap-1">
-                            <a
-                              href={project.demo}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="flex justify-start items-center bg-emerald-950/50 text-xs md:text-sm px-2 md:px-6 py-2 border border-emerald-400/70 rounded-l-lg
-                        shadow-[0_0_15px_rgba(16,185,129,.15)] transition-transform duration-500 shrink-0 hover:shadow-[0_0_20px_rgba(16,185,129,0.35)] hover:scale-105 hover:-translate-y-2"
-                            >
-                              Live Demo
-                              <FiExternalLink className="text-green-500 shrink-0" />
-                            </a>
-                            <a
-                              href={project.github}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="bg-slate-900/70 text-sm md:text-md text-end px-6 py-2 border border-white/15 rounded-r-lg transition-transform duration-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] hover:scale-105"
-                            >
-                              Code
-                            </a>
-                          </div>
-                        </div>
-                      </article>
-                    </div>
+                    <ProjectCard key={project.id} project={project} delay={(index + 1) * 200} showProjects={showProjects} showTechnologies={false}/>
                   ))}
                 </div>
               </div>
