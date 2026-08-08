@@ -5,11 +5,13 @@ import { useProjects } from "../Context/ProjectsContext";
 import useScrollReveal from "../hooks/useScrollReveal";
 import useProjectsPerSlide from "../hooks/useProjectsPerSlide";
 import ProjectCard from "./ProjectCard";
+import { useActiveSection } from "../Context/NavigationContext";
 
 const ProjectsSection = forwardRef<HTMLElement, {}>((_, ref) => {
   const { projects } = useProjects();
   const { show, setRef, showProjects} = useScrollReveal();
   const projectsPerSlide = useProjectsPerSlide()
+  const {setActiveItem} = useActiveSection()
   const groups = [];
   const navigate = useNavigate();
   const [emblaRef, emblaApi] = useEmblaCarousel();
@@ -21,6 +23,7 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((_, ref) => {
 
   const handleButtonClick = () => {
     navigate("/projects");
+    setActiveItem("Projects")
   };
 
   useEffect(() => {
