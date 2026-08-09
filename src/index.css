@@ -70,7 +70,7 @@ body {
     opacity: 1;
     animation: gradientMove 0.8s linear infinite;
   }
-  .gradient-highlightt.active:after {
+  .gradient-highlight.active:after {
     opacity: 0;
   }
   .menu-open {
@@ -91,5 +91,13 @@ body {
   }
   .project-card-active{
     animation: fadeUp .8s ease forwards;
+  }
+  .primary-button{
+    @apply bg-gradient-to-tr from-[#0c5745] via-[#367e5f] to-[#73EC8B] border border-[#00FF9C]
+            bg-[length:200%_200%] bg-[position:0_100%] hover:bg-[position:100%_0%] hover:shadow-[#367e5f] hover:shadow-md hover:scale-105 transition-all duration-500
+  }
+  .secondary-button{
+    @apply bg-[rgba(54,54,70,0.51)] border-2 border-[#ffffff14]
+            hover:bg-[rgba(70,70,95,0.65)] hover:border-[#ffffff30] hover:shadow-[rgba(0,0,0,0.35)] hover:shadow-md hover:scale-105 transition-all duration-500
   }
 }

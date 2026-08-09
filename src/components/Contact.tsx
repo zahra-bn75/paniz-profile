@@ -76,9 +76,7 @@ const Contact = forwardRef<HTMLElement, {}>((_, ref) => {
             <p className={`text-sm text-red-500 duration-500 transition-opacity ${(errors.message && isSubmitted) ? "opacity-100" : "opacity-0"}`}>{errors.message}</p>
           </div>
           <button
-            className="h-10 md:h-16 md:flex-1 text-sm md:text-base
- bg-gradient-to-tr from-[#0c5745] via-[#367e5f] to-[#73EC8B] rounded-md px-4 border border-solid 
-            border-[#00FF9C] hover:bg-[position:100%_0%] hover:shadow-[#367e5f] hover:shadow-md hover:scale-105 transition-all duration-500"
+            className="h-10 md:h-14 text-sm md:text-base primary-button px-5 md:px-6 py-2 md:py-2 rounded-md"
             type="submit"
           >
             Send Message
