@@ -1,8 +1,9 @@
 import { forwardRef} from "react";
 import { FaGraduationCap, FaLaptopCode, FaReact } from "react-icons/fa6";
 import useScrollReveal from "../hooks/useScrollReveal";
+import SectionTitle from "./SectionTitle";
 
-const About = forwardRef<HTMLElement, {}>((props, ref) => {
+const About = forwardRef<HTMLElement, {}>((_, ref) => {
   const {show, setRef} = useScrollReveal()
 
 
@@ -12,21 +13,7 @@ const About = forwardRef<HTMLElement, {}>((props, ref) => {
       ref={ref}
       className="flex flex-col gap-4 py-[15px] md:py-[40px]"
     >
-      <h2
-        ref={setRef}
-        className="w-full flex items-center gap-4 md:gap-6 text-lg md:text-2xl font-[550] pb-2 section-reveal section-title-line"
-      >
-        <span>
-          About{" "}
-          <span className="bg-gradient-to-r from-pink-300 to-fuchsia-500 bg-clip-text text-transparent">
-            Me
-          </span>
-        </span>
-        <span
-          className={`flex-1 h-[2px] bg-gradient-to-r from-[#8b5cf6] via-[#d946ef] to-transparent shadow-[0_0_10px_rgba(220,100,255,.3)]
-        origin-left duration-700 transition-transform ${show ? "scale-x-100" : "scale-x-0"}`}
-        ></span>
-      </h2>
+      <SectionTitle title="About" highlightedText="Me" show={show} setRef={setRef}/>
       <section className="flex flex-col md:flex-row gap-6 md:gap-2 lg:gap-20 items-center">
         <p
           ref={setRef}

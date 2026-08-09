@@ -6,6 +6,7 @@ import useScrollReveal from "../hooks/useScrollReveal";
 import useProjectsPerSlide from "../hooks/useProjectsPerSlide";
 import ProjectCard from "./ProjectCard";
 import { useActiveSection } from "../Context/NavigationContext";
+import SectionTitle from "./SectionTitle";
 
 const ProjectsSection = forwardRef<HTMLElement, {}>((_, ref) => {
   const { projects } = useProjects();
@@ -52,22 +53,7 @@ const ProjectsSection = forwardRef<HTMLElement, {}>((_, ref) => {
       className="flex flex-col gap-4 px-[15px] md:px-[100px] py-[25px]"
       ref={ref}
     >
-      <h2
-        ref={setRef}
-        className="w-full flex items-center gap-4 md:gap-6 text-lg md:text-2xl font-[550] section-reveal section-title-line"
-      >
-        <span>
-          My
-          <span className="bg-gradient-to-r from-pink-300 to-fuchsia-500 bg-clip-text text-transparent">
-            {" "}
-            Projects
-          </span>
-        </span>
-        <span
-          className={`flex-1 h-[2px] bg-gradient-to-r from-[#8b5cf6] via-[#d946ef] to-transparent shadow-[0_0_10px_rgba(220,100,255,.3)]
-        origin-left duration-700 transition-transform ${show ? "scale-x-100" : "scale-x-0"}`}
-        ></span>
-      </h2>
+      <SectionTitle title="My" highlightedText="Projects" show={show} setRef={setRef}/>
       <p
         ref={setRef}
         className="text-gray-100 text-sm md:text-base leading-relaxed section-reveal"
