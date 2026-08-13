@@ -1,4 +1,3 @@
-import React from 'react'
 import { FaEnvelope, FaLinkedinIn } from 'react-icons/fa';
 import { SiGithub } from 'react-icons/si';
 
